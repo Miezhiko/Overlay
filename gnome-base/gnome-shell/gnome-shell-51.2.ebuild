@@ -24,7 +24,7 @@ DEPEND="
 	>=dev-libs/gobject-introspection-1.86.0:=
 	>=dev-libs/gjs-1.85.90[cairo(+)]
 	>=gui-libs/gtk-4:4[introspection,wayland]
-	>=x11-wm/mutter-51_alpha:0/19[introspection,test?]
+	>=x11-wm/mutter-51.2:0/19[introspection,test?]
 	>=sys-auth/polkit-0.120_p20220509[introspection]
 	>=gnome-base/gsettings-desktop-schemas-49_alpha[introspection]
 
@@ -107,6 +107,8 @@ BDEPEND="
 		=x11-wm/mutter-51.0[test]
 	)
 "
+
+PATCHES=( "${FILESDIR}/gnome-shell-51.1-release-hidden-overview-focus.patch" )
 
 src_prepare() {
 	default
