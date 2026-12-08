@@ -45,8 +45,6 @@ BDEPEND="
 	dev-qt/qttools:6
 "
 
-PATCHES=( "${FILESDIR}/${PN}-remove-unavailable-peer-resync.patch" )
-
 src_configure() {
 	# Dopamine's own client/cmake/3rdparty.cmake hardcodes
 	# OPENSSL_LIB_SSL_PATH/OPENSSL_LIB_CRYPTO_PATH/ZLIB_LIB_PATH to prebuilt
