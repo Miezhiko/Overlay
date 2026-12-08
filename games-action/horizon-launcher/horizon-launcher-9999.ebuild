@@ -5,14 +5,14 @@ EAPI=8
 
 CRATES=""
 
-RUST_MIN_VER="1.95.0"
+RUST_MIN_VER="1.99.1"
 
 inherit cargo git-r3 xdg
 
 DESCRIPTION="Desktop launcher for Horizon, a Rust reimplementation of Minecraft Java Edition"
-HOMEPAGE="https://github.com/horizon-rust/horizon"
+HOMEPAGE="https://gitlab.com/horizon-rust/horizon"
 
-EGIT_REPO_URI="https://github.com/horizon-rust/horizon.git"
+EGIT_REPO_URI="https://gitlab.com/horizon-rust/horizon.git"
 EGIT_BRANCH="main"
 EGIT_CHECKOUT_DIR="${WORKDIR}/horizon-src"
 
@@ -171,13 +171,14 @@ src_install() {
 pkg_postinst() {
 	xdg_pkg_postinst
 
-	elog "Horizon will install Minecraft 26.3 when clicking the play button, once y
-ou are signed in to a Microsoft account via the launcher."
-	elog "Assets can also be imported from another client's install instead (Horizo
-n will look in $XDG_CONFIG_HOME/.minecraft by default) by using the command:"
+	elog "Horizon will install Minecraft 26.3 when clicking the play button,"
+	elog "once you are signed in to a Microsoft account via the launcher."
+	elog "Assets can also be imported from another client's install instead"
+	elog "(Horizon will look in $XDG_CONFIG_HOME/.minecraft by default) by"
+	elog "using the command:"
 	elog "  horizon-launcher prepare"
-	elog "Owning Minecraft: Java Edition on a Microsoft account is required regardl
-ess."
+	elog "Owning Minecraft: Java Edition on a Microsoft account is required"
+	elog "regardless."
 }
 
 pkg_postrm() {
