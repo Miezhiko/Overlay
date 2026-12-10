@@ -47,3 +47,6 @@ DEPEND="${RDEPEND}
 	)
 "
 
+
+# Minimal GHC 9.14 support, including Cabal 3.18 compatibility from PR #502.
+PATCHES=( "${FILESDIR}/${PN}-ghc914-minimal.patch" )

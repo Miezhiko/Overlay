@@ -1,0 +1,14 @@
+--- a/src/Data/Set/NonEmpty/Internal.hs
++++ b/src/Data/Set/NonEmpty/Internal.hs
+@@ -468,7 +468,11 @@
+ -- | Unsafely merge two disjoint sets.  Only legal if all items in the
+ -- first set are less than all items in the second set
+ merge :: NESet a -> NESet a -> NESet a
++#if MIN_VERSION_containers(0,8,0)
++merge (NESet x1 s1) n2 = NESet x1 $ s1 `S.link2` toSet n2
++#else
+ merge (NESet x1 s1) n2 = NESet x1 $ s1 `S.merge` toSet n2
++#endif
+ 
+ -- | /O(n)/. Test if the internal set structure is valid.
+ valid :: Ord a => NESet a -> Bool
