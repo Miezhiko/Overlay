@@ -1,0 +1,29 @@
+--- a/Setup.hs
++++ b/Setup.hs
+@@ -24,12 +24,23 @@
+                                         buildHook simpleUserHooks pd lbiNew uh bf
+                       }
+ 
++normalVerbosity :: Verbosity
++#if MIN_VERSION_Cabal(3,18,0)
++normalVerbosity = mkVerbosity defaultVerbosityHandles normal
++#else
++normalVerbosity = normal
++#endif
++
+ compileCheck :: FilePath -> String -> String -> String -> IO Bool
+ compileCheck cc testName message sourceCode = do
+-    withTempDirectory normal "" testName $ \tmpDir -> do
++#if MIN_VERSION_Cabal(3,18,0)
++    withTempDirectory "" testName $ \tmpDir -> do
++#else
++    withTempDirectory normal "" testName $ \tmpDir -> do
++#endif
+         writeFile (tmpDir ++ "/" ++ testName ++ ".c") sourceCode
+-        ec <- myRawSystemExitCode normal cc [tmpDir </> testName ++ ".c", "-o", tmpDir ++ "/a","-no-hs-main"]
+-        notice normal $ message ++ show (ec == ExitSuccess)
++        ec <- myRawSystemExitCode normalVerbosity cc [tmpDir </> testName ++ ".c", "-o", tmpDir ++ "/a","-no-hs-main"]
++        notice normalVerbosity $ message ++ show (ec == ExitSuccess)
+         return (ec == ExitSuccess)
+ 
+ addOptions :: [String] -> [String] -> LocalBuildInfo -> LocalBuildInfo

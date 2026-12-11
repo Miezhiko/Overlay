@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="hackage">deferred-folds</remote-id>
+		<remote-id type="github">metrix-ai/deferred-folds</remote-id>
+		<remote-id type="github">nikita-volkov/deferred-folds</remote-id>
+	</upstream>
+</pkgmetadata>

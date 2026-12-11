@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<use>
+		<flag name="donotgetentropy">Avoid use of the getentropy() *nix function. By default getentropy will be used
+if detected during compilation (this plays poorly with cross compilation).</flag>
+	</use>
+	<upstream>
+		<remote-id type="hackage">entropy</remote-id>
+		<remote-id type="github">TomMD/entropy</remote-id>
+	</upstream>
+</pkgmetadata>

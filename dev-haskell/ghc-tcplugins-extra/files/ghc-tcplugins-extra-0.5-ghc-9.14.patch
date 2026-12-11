@@ -1,0 +1,89 @@
+--- a/src-ghc-9.12/Internal/Constraint.hs
++++ b/src-ghc-9.12/Internal/Constraint.hs
+@@ -1,3 +1,4 @@
++{-# LANGUAGE CPP #-}
+ {-# LANGUAGE RecordWildCards #-}
+ 
+ module Internal.Constraint (newGiven, flatToCt, mkSubst, overEvidencePredType) where
+@@ -5,6 +6,11 @@
+ import GhcApi.GhcPlugins
+ import GhcApi.Constraint
+   (Ct(..), CtEvidence(..), CanEqLHS(..), CtLoc, ctLoc, ctEvId, mkNonCanonical)
++
++#if __GLASGOW_HASKELL__ >= 914
++import GHC.Core.Predicate (mkNomEqPred)
++import GHC.Tc.Types.Constraint (GivenCtEvidence(..), setCtEvPredType, ctEvPred)
++#endif
+ 
+ import GHC.Tc.Utils.TcType (TcType)
+ import GHC.Tc.Types.Constraint (DictCt(..), IrredCt(..), EqCt(..), QCInst(..))
+@@ -22,9 +27,13 @@
+ flatToCt [((_,lhs),ct),((_,rhs),_)]
+     = Just
+     $ mkNonCanonical
++#if __GLASGOW_HASKELL__ >= 914
++    $ CtGiven (GivenCt (mkNomEqPred lhs rhs) (ctEvId ct) (ctLoc ct))
++#else
+     $ CtGiven (mkPrimEqPred lhs rhs)
+               (ctEvId ct)
+               (ctLoc ct)
++#endif
+ 
+ flatToCt _ = Nothing
+ 
+@@ -37,6 +46,15 @@
+ 
+ -- | Modify the predicate type of the evidence term of a constraint
+ overEvidencePredType :: (TcType -> TcType) -> Ct -> Ct
++#if __GLASGOW_HASKELL__ >= 914
++overEvidencePredType f = mapCtEvidence (\ev -> setCtEvPredType ev (f (ctEvPred ev)))
++  where
++    mapCtEvidence g (CDictCan di) = CDictCan (di { di_ev = g (di_ev di) })
++    mapCtEvidence g (CIrredCan ir) = CIrredCan (ir { ir_ev = g (ir_ev ir) })
++    mapCtEvidence g (CEqCan eq) = CEqCan (eq { eq_ev = g (eq_ev eq) })
++    mapCtEvidence g (CNonCanonical ev) = CNonCanonical (g ev)
++    mapCtEvidence g (CQuantCan qci) = CQuantCan (qci { qci_ev = g (qci_ev qci) })
++#else
+ overEvidencePredType f (CDictCan di) =
+   let
+     ev :: CtEvidence
+@@ -62,3 +80,5 @@
+     ev :: CtEvidence
+     ev = qci_ev qci
+   in CQuantCan ( qci { qci_ev = ev { ctev_pred = f (ctev_pred ev) } } )
++
++#endif
+--- a/src-ghc-tree-9.4/GhcApi/Predicate.hs
++++ b/src-ghc-tree-9.4/GhcApi/Predicate.hs
+@@ -1,3 +1,11 @@
++{-# LANGUAGE CPP #-}
+ module GhcApi.Predicate (mkPrimEqPred) where
+ 
++#if __GLASGOW_HASKELL__ >= 914
++import GHC.Core.Predicate (mkNomEqPred)
++import GHC.Core.TyCo.Rep (Type)
++mkPrimEqPred :: Type -> Type -> Type
++mkPrimEqPred = mkNomEqPred
++#else
+ import GHC.Core.Coercion (mkPrimEqPred)
++#endif
+--- a/src-ghc-tree-9.4/Internal.hs
++++ b/src-ghc-tree-9.4/Internal.hs
+@@ -1,3 +1,4 @@
++{-# LANGUAGE CPP #-}
+ {-# LANGUAGE RecordWildCards #-}
+ 
+ {-# OPTIONS_HADDOCK show-extensions #-}
+@@ -53,8 +54,12 @@
+       fopts      = initFinderOpts dflags
+       units      = hsc_units hsc_env
+       mhome_unit = hsc_home_unit_maybe hsc_env
++#if __GLASGOW_HASKELL__ >= 914
++  found_module <- TcPlugin.tcPluginIO $ findPluginModule hsc_env mod_nm
++#else
+   found_module <- TcPlugin.tcPluginIO $ findPluginModule fc fopts units
+                                           mhome_unit mod_nm
++#endif
+   case found_module of
+     Found _ h -> return h
+     _ -> do
