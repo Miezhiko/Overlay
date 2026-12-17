@@ -1,0 +1,10 @@
+--- a/test/meson.build
++++ b/test/meson.build
+@@ -131,7 +131,7 @@
+     name,
+     name + '.c',
+     include_directories: top_inc,
+-    dependencies: [libevtest_dep, libevview_dep, test_xtest_deps],
++    dependencies: [libevtest_dep, libevview_dep, gtk_unix_print_dep, test_xtest_deps],
+     c_args: test_backend_cflags + test_xtest_cflags,
+   )
