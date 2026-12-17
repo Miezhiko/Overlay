@@ -64,10 +64,15 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
+PATCHES=(
+	"${FILESDIR}/gtk-unix-print.patch"
+	"${FILESDIR}/skip-unix-print-tests.patch"
+)
+
 src_prepare() {
-    sed -i 's|#include <gdk/gdkkeysyms.h>|#include <gdk/gdk.h>|g' \
-        libview/ev-view-presentation.c \
-        libview/ev-view.c
+	sed -i 's|#include <gdk/gdkkeysyms.h>|#include <gdk/gdk.h>|g' \
+		libview/ev-view-presentation.c \
+		libview/ev-view.c
 	default
 	xdg_environment_reset
 }

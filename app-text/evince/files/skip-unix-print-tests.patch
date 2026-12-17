@@ -1,0 +1,26 @@
+--- a/test/test-ev-view.c
++++ b/test/test-ev-view.c
+@@ -25,3 +25,6 @@
+ #include <string.h>
++#include "config.h"
++#if GTKUNIXPRINT_ENABLED
+ #include <gtk/gtkunixprint.h>
++#endif
+ #include <evince-view.h>
+@@ -1440,2 +1443,3 @@
++#if GTKUNIXPRINT_ENABLED
+ static void
+ test_print_operation (void)
+@@ -1702,3 +1706,4 @@
+ }
++#endif
+ 
+ static GtkWidget *
+@@ -3207,1 +3212,2 @@
++#if GTKUNIXPRINT_ENABLED
+ 	g_test_add_func ("/libview/print-operation/properties", test_print_operation);
+@@ -3218,3 +3224,4 @@
+ 	g_test_add_func ("/libview/print-operation/cancel-running-job-then-finalize",
+ 			 test_print_cancel_running_job_then_finalize);
++#endif
+ 	g_test_add_func ("/libview/view/focus-document-changed",
