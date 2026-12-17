@@ -299,7 +299,6 @@ CRATES="
 	nonmax@0.5.5
 	notify-types@2.1.0
 	notify@8.2.0
-	ntapi@0.4.3
 	nu-ansi-term@0.50.3
 	num-bigint@0.4.6
 	num-conv@0.2.1
@@ -390,7 +389,7 @@ CRATES="
 	phf_shared@0.11.3
 	phf_shared@0.13.1
 	pin-project-internal@1.1.12
-	pin-project-lite@0.2.17
+	pin-project-lite@0.2.19
 	pin-project@1.1.12
 	piper@0.2.5
 	pkg-config@0.3.33
@@ -487,7 +486,7 @@ CRATES="
 	serde_core@1.0.228
 	serde_derive@1.0.228
 	serde_derive_internals@0.29.1
-	serde_json@1.0.149
+	serde_json@1.0.157
 	serde_path_to_error@0.1.20
 	serde_repr@0.1.20
 	serde_spanned@0.6.9
@@ -530,7 +529,6 @@ CRATES="
 	syn@2.0.117
 	sync_wrapper@1.0.2
 	syntect@5.3.0
-	sysinfo@0.33.1
 	system-deps@6.2.2
 	tap@1.0.1
 	tar@0.4.46
@@ -754,7 +752,7 @@ HOMEPAGE="
 "
 SRC_URI="
 	${CARGO_CRATE_URIS}
-	https://github.com/sinelaw/fresh/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	https://github.com/sinelaw/fresh/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
 "
 
 S="${WORKDIR}/${P}/crates/${MY_PN}"
