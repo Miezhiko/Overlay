@@ -43,7 +43,6 @@ CRATES="
 	async-task@4.7.1
 	async-trait@0.1.92
 	atomic-waker@1.1.2
-	atomic@0.6.1
 	autocfg@1.5.1
 	aws-lc-rs@1.18.1
 	aws-lc-sys@0.45.0
@@ -84,13 +83,12 @@ CRATES="
 	caseless@0.2.2
 	castaway@0.2.4
 	cbc@0.2.1
+	cc@1.11.3
 	cc@1.4.0
-	cc@1.4.4
 	cexpr@0.6.0
 	cfg-if@1.0.4
 	cfg_aliases@0.2.2
 	chacha20@0.10.2
-	chrono@0.4.45
 	cipher@0.5.2
 	clang-sys@1.8.1
 	clap@4.6.6
@@ -124,7 +122,6 @@ CRATES="
 	crossbeam-deque@0.8.7
 	crossbeam-epoch@0.9.20
 	crossbeam-utils@0.8.22
-	crossterm@0.29.0
 	crossterm_winapi@0.9.1
 	crypto-common@0.1.7
 	crypto-common@0.2.2
@@ -181,7 +178,7 @@ CRATES="
 	fastrand@2.5.0
 	fdeflate@0.3.7
 	filedescriptor@0.8.3
-	find-msvc-tools@0.1.11
+	find-msvc-tools@0.1.16
 	find-msvc-tools@0.1.9
 	finl_unicode@1.5.0
 	fixedbitset@0.4.2
@@ -247,8 +244,6 @@ CRATES="
 	hyper-rustls@0.27.9
 	hyper-util@0.1.20
 	hyper@1.11.1
-	iana-time-zone-haiku@0.1.2
-	iana-time-zone@0.1.65
 	icu_calendar@2.2.1
 	icu_calendar_data@2.2.0
 	icu_collections@2.2.0
@@ -290,6 +285,9 @@ CRATES="
 	itertools@0.14.0
 	itoa@1.0.18
 	ixdtf@0.6.5
+	jiff-core@1.1.1
+	jiff-static@1.1.1
+	jiff@1.1.1
 	jni-macros@0.22.4
 	jni-sys-macros@0.4.1
 	jni-sys@0.4.1
@@ -413,6 +411,7 @@ CRATES="
 	plist@1.10.0
 	png@0.18.1
 	polling@3.11.0
+	portable-atomic-util@0.2.8
 	portable-atomic@1.14.0
 	portable-atomic@1.15.0
 	potential_utf@0.1.5
@@ -469,7 +468,7 @@ CRATES="
 	reqwest@0.13.4
 	resb@0.1.2
 	ring@0.17.14
-	rmcp@3.9.0
+	rmcp@3.12.1
 	rstest@0.26.1
 	rstest_macros@0.26.1
 	rustc-demangle@0.1.28
@@ -608,6 +607,7 @@ CRATES="
 	tinystr@0.8.3
 	tinystr@0.8.4
 	tinyvec@1.13.2
+	tinyvec@1.13.3
 	tinyvec_macros@0.1.1
 	tokio-macros@2.7.1
 	tokio-macros@2.7.2
@@ -643,6 +643,7 @@ CRATES="
 	unicode-id-start@1.4.0
 	unicode-ident@1.0.24
 	unicode-normalization@0.1.25
+	unicode-normalization@0.1.26
 	unicode-segmentation@1.13.3
 	unicode-truncate@2.0.1
 	unicode-width@0.2.0
@@ -656,7 +657,6 @@ CRATES="
 	utf8_iter@1.0.4
 	utf8parse@0.2.2
 	uuid-simd@0.8.0
-	uuid@1.26.0
 	uuid@1.29.3
 	v8@150.3.0
 	valuable@0.1.1
@@ -693,9 +693,6 @@ CRATES="
 	winapi-util@0.1.11
 	winapi-x86_64-pc-windows-gnu@0.4.0
 	winapi@0.3.9
-	windows-core@0.62.2
-	windows-implement@0.60.2
-	windows-interface@0.59.3
 	windows-link@0.2.1
 	windows-native-keyring-store@1.1.0
 	windows-registry@0.6.1
@@ -792,7 +789,7 @@ HOMEPAGE="https://github.com/mistralai/mistral-vibe"
 export RUSTY_V8_ARCHIVE="${DISTDIR}/librusty_v8_simdutf_release_x86_64-unknown-linux-gnu-150.3.0.a.gz"
 
 SRC_URI="
-	https://github.com/mistralai/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	https://github.com/mistralai/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
 	https://github.com/denoland/rusty_v8/releases/download/v150.3.0/librusty_v8_simdutf_release_x86_64-unknown-linux-gnu.a.gz -> librusty_v8_simdutf_release_x86_64-unknown-linux-gnu-150.3.0.a.gz
 	${CARGO_CRATE_URIS}
 "
@@ -809,6 +806,7 @@ RDEPEND="
 	dev-python/certifi[${PYTHON_USEDEP}]
 	dev-python/charset-normalizer[${PYTHON_USEDEP}]
 	dev-python/croniter[${PYTHON_USEDEP}]
+	>=dev-python/filelock-4.2.1[${PYTHON_USEDEP}]
 	dev-python/httpx2[${PYTHON_USEDEP}]
 	dev-python/jeepney[${PYTHON_USEDEP}]
 	>=dev-python/jsonpointer-3.12[${PYTHON_USEDEP}]
@@ -821,11 +819,11 @@ RDEPEND="
 	dev-python/truststore[${PYTHON_USEDEP}]
 	dev-python/uuid-utils[${PYTHON_USEDEP}]
 	>=dev-libs/tree-sitter-bash-0.25.1[${PYTHON_USEDEP}]
-	>=dev-python/agent-client-protocol-0.11.0[${PYTHON_USEDEP}]
+	>=dev-python/agent-client-protocol-1.0.0[${PYTHON_USEDEP}]
 	>=dev-python/anyio-4.12[${PYTHON_USEDEP}]
 	dev-python/authlib[${PYTHON_USEDEP}]
 	dev-python/cachetools[${PYTHON_USEDEP}]
-	>=dev-python/cryptography-44.0.0[${PYTHON_USEDEP}]
+	>=dev-python/cryptography-51.0.0[${PYTHON_USEDEP}]
 	>=dev-python/gitpython-3.1.46[${PYTHON_USEDEP}]
 	>=dev-python/giturlparse-0.14.0[${PYTHON_USEDEP}]
 	dev-python/google-auth[${PYTHON_USEDEP}]
@@ -833,6 +831,8 @@ RDEPEND="
 	>=dev-python/keyring-25.6.0[${PYTHON_USEDEP}]
 	>=dev-python/mcp-2.3.0[${PYTHON_USEDEP}]
 	>=dev-python/mistralai-3.5.0[${PYTHON_USEDEP}]
+	>=dev-python/mistralai-otel-observability-0.5.2[${PYTHON_USEDEP}]
+	>=dev-python/opentelemetry-exporter-http-transport-0.66_beta1[${PYTHON_USEDEP}]
 	dev-python/opentelemetry-api[${PYTHON_USEDEP}]
 	dev-python/opentelemetry-sdk[${PYTHON_USEDEP}]
 	dev-python/opentelemetry-semantic-conventions[${PYTHON_USEDEP}]
@@ -869,15 +869,19 @@ src_unpack() {
 }
 
 python_prepare_all() {
-	# _maturin_environment() unconditionally passes --zig and
-	# --compatibility manylinux_2_28 to maturin for the wheel we actually
-	# install, targeting a portable, hermetically-linked redistributable
-	# wheel (via ziglang's bundled cross-libc). We're building natively
-	# for this system with our own toolchain, so that's both unwanted and
-	# an extra (unpackaged) ziglang dependency for nothing; neutralize it.
-	sed -e '/^def _maturin_environment/a\    portable_linux_wheel = False  # Gentoo: native build, no zig cross-compile shim' \
-		-i build_backend/maturin_backend.py || die
-	grep -q 'Gentoo: native build' build_backend/maturin_backend.py || die "zig/manylinux patch didn't apply"
+	pushd "${ECARGO_VENDOR}/aws-lc-sys-0.45.0" >/dev/null || die
+	eapply "${FILESDIR}/aws-lc-sys-0.45.0-jitterentropy-flags.patch"
+	popd >/dev/null || die
+
+	# Build for the host libc rather than a portable manylinux wheel.
+	sed -i \
+		-e 's/portable_linux_wheel=not _from_sdist()/portable_linux_wheel=False/' \
+		-e 's/portable = not editable and not _from_sdist()/portable = False/' \
+		build_backend/maturin_backend.py || die
+	grep -q 'portable_linux_wheel=False' build_backend/maturin_backend.py \
+		|| die "native wheel patch did not apply"
+	grep -q 'portable = False' build_backend/maturin_backend.py \
+		|| die "native build requirements patch did not apply"
 
 	distutils-r1_python_prepare_all
 }
