@@ -19,6 +19,8 @@ KEYWORDS=""
 LICENSE="GPL-3"
 SLOT="0"
 
+PATCHES=( "${FILESDIR}/${PN}-whisper-vulkan-bfloat16.patch" )
+
 # In line with the standard configuration, all plugins should, by default, be built.
 # Plugins don't actually depend on the package corresponding to their name.
 QTCREATOR_PLUGINS=(

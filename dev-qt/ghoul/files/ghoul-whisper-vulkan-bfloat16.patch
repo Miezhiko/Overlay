@@ -1,0 +1,13 @@
+Explicitly convert the bfloat16 attention weight for the float accumulator.
+
+--- a/src/libs/3rdparty/whisper.cpp/ggml/src/ggml-vulkan/vulkan-shaders/flash_attn_cm1.comp
++++ b/src/libs/3rdparty/whisper.cpp/ggml/src/ggml-vulkan/vulkan-shaders/flash_attn_cm1.comp
+@@ -401,7 +401,7 @@
+                     const vec4 mfvec = vec4(Mf[r], Mf[r + 1], Mf[r + 2], Mf[r + 3]);
+                     const FLOAT_TYPEV4 Pf = FLOAT_TYPEV4(exp(vec4(sfsh[row / 4 + col * sfshstride]) - mfvec));
+                     [[unroll]] for (uint32_t vec_idx = 0; vec_idx < 4; ++vec_idx) {
+-                        Lf[r + vec_idx] += Pf[vec_idx];
++                        Lf[r + vec_idx] += float(Pf[vec_idx]);
+                     }
+                     Psh[col * psh_stride + row / 4] = Pf;
+                 }
