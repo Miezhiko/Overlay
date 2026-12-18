@@ -4,9 +4,13 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( python3_{11..15} )
+PYTHON_COMPAT=( python3_{12..15} )
 
-inherit distutils-r1 pypi
+inherit distutils-r1
+
+MY_P="opentelemetry-python-1.46.2"
+SRC_URI="https://github.com/open-telemetry/opentelemetry-python/archive/refs/tags/v1.46.2.tar.gz -> ${MY_P}.gh.tar.gz"
+S="${WORKDIR}/${MY_P}/exporter/${PN}"
 
 DESCRIPTION="Shared HTTP transport for OpenTelemetry exporters"
 HOMEPAGE="https://opentelemetry.io/ https://github.com/open-telemetry/opentelemetry-python/"

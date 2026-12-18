@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( python3_{11..15} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1
 
@@ -26,8 +26,13 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
 RDEPEND="
+	<dev-python/opentelemetry-api-2[${PYTHON_USEDEP}]
+	>=dev-python/opentelemetry-sdk-${PV}[${PYTHON_USEDEP}]
+	<dev-python/opentelemetry-sdk-1.47[${PYTHON_USEDEP}]
+	~dev-python/opentelemetry-exporter-otlp-common-0.67_beta2[${PYTHON_USEDEP}]
+	~dev-python/opentelemetry-exporter-http-transport-0.67_beta2[${PYTHON_USEDEP}]
 	>=dev-python/googleapis-common-protos-1.57[${PYTHON_USEDEP}]
-	~dev-python/opentelemetry-api-${PV}[${PYTHON_USEDEP}]
+	>=dev-python/opentelemetry-api-1.15[${PYTHON_USEDEP}]
 	~dev-python/opentelemetry-exporter-otlp-proto-common-${PV}[${PYTHON_USEDEP}]
 	~dev-python/opentelemetry-proto-${PV}[${PYTHON_USEDEP}]
 	>=dev-python/requests-2.7[${PYTHON_USEDEP}]
