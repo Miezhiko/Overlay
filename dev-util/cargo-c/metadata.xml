@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>lu_zero@gentoo.org</email>
+		<name>Luca Barbato</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">lu-zero/cargo-c</remote-id>
+	</upstream>
+	<use>
+		<flag name="bundled-libgit2">Build the bundled libgit2 1.9 supported by the Rust binding</flag>
+	</use>
+</pkgmetadata>
