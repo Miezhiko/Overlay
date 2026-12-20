@@ -68,6 +68,14 @@ src_unpack() {
 		"${WORKDIR}/conan-sources-cache/s/${LZO_SHA256}" || die
 }
 
+src_prepare() {
+	cmake_src_prepare
+	# Use system shared runtimes. Forced static runtimes pull libunwind.a
+	# with unresolved liblzma dependencies when linking with Clang.
+	sed -i -e 's/-static-libstdc++//g' -e 's/-static-libgcc//g' \
+		client/CMakeLists.txt service/server/CMakeLists.txt || die
+}
+
 src_configure() {
 	conan profile detect --force || die "conan profile detect failed"
 	conan remote add amnezia \
