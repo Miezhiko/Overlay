@@ -6,7 +6,7 @@ EAPI=8
 CRATES=""
 
 LLVM_COMPAT=( 23 )
-RUST_MIN_VER="1.99.0"
+RUST_MIN_VER="1.99.1"
 
 inherit cargo git-r3 llvm-r2 xdg
 
@@ -26,7 +26,7 @@ LICENSE+="
 SLOT="0"
 KEYWORDS="~amd64"
 
-IUSE="gui test video_cards_nvidia"
+IUSE="gui opencl test video_cards_nvidia"
 REQUIRED_USE="test? ( gui )"
 RESTRICT="!test? ( test )"
 
@@ -47,7 +47,7 @@ COMMON_DEPEND="
 
 RDEPEND="
 	${COMMON_DEPEND}
-	dev-util/clinfo
+	opencl? ( dev-util/clinfo )
 	dev-util/vulkan-tools
 	sys-apps/hwdata
 "
