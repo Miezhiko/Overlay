@@ -19,7 +19,8 @@ KEYWORDS=""
 LICENSE="GPL-3"
 SLOT="0"
 
-PATCHES=( "${FILESDIR}/${PN}-whisper-vulkan-bfloat16.patch" )
+# Applied before the build in src_unpack; default src_prepare must not reapply it.
+UNPACK_PATCHES=( "${FILESDIR}/${PN}-whisper-vulkan-bfloat16.patch" )
 
 # In line with the standard configuration, all plugins should, by default, be built.
 # Plugins don't actually depend on the package corresponding to their name.
@@ -148,9 +149,9 @@ src_unpack() {
 	cd "${S}" || die
 
 	# HACK: Manually apply patches without using eapply_user (bypass phase restrictions)
-	if [[ -n ${PATCHES[@]} ]]; then
+	if [[ -n ${UNPACK_PATCHES[@]} ]]; then
 		local patch
-		for patch in "${PATCHES[@]}"; do
+		for patch in "${UNPACK_PATCHES[@]}"; do
 			einfo "Applying ${patch}"
 			patch -p1 < "${patch}" || die "Failed to apply ${patch}"
 		done
