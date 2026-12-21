@@ -26,10 +26,10 @@ DEPEND="
 	>=media-libs/gstreamer-1.22:1.0
 	>=media-libs/gst-plugins-base-1.22:1.0
 	>=media-libs/gst-plugins-bad-1.22:1.0
-	media-plugins/gst-plugins-rs
 	sys-libs/libseccomp
 "
 RDEPEND="${DEPEND}
+	media-plugins/gst-plugin-gtk4:1.0
 	media-video/pipewire[gstreamer]
 "
 

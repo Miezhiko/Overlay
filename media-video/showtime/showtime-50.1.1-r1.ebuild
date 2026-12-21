@@ -21,9 +21,9 @@ DEPEND="
 	>=media-libs/gstreamer-1.22:1.0
 	>=media-libs/gst-plugins-base-1.22:1.0
 	>=gui-libs/gtk-4.15:4
-	media-plugins/gst-plugins-rs
 "
-RDEPEND="${DEPEND}"
+RDEPEND="${DEPEND}
+	media-plugins/gst-plugin-gtk4:1.0"
 
 S="${WORKDIR}/showtime-50.1.1-c73f7956d6353db85d0981d680d2644e3c16e158"
 

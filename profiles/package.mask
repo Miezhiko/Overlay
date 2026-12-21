@@ -62,3 +62,7 @@
 # combination while calamity and req still require http-api-data <0.7.
 >=dev-haskell/text-iso8601-0.2::haskell
 >=dev-haskell/http-api-data-0.7::haskell
+
+# Replaced by Gentoo split packages (gst-plugin-gtk4 for GTK4 applications).
+# Keep the bundled ebuild available for rollback; it conflicts with the split sink.
+media-plugins/gst-plugins-rs
