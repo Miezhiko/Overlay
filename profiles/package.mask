@@ -66,3 +66,7 @@
 # Replaced by Gentoo split packages (gst-plugin-gtk4 for GTK4 applications).
 # Keep the bundled ebuild available for rollback; it conflicts with the split sink.
 media-plugins/gst-plugins-rs
+
+# The package move preserves the bundle's version. Force replacement with
+# Gentoo's split GTK4 sink instead of retaining the renamed 9999 bundle.
+=media-plugins/gst-plugin-gtk4-9999-r0154
