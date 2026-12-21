@@ -113,7 +113,12 @@ src_install() {
 	# The daily cron job only maintains the apt repository
 	rm -r etc "${home}"/cron || die
 
-	mv usr/share/{appdata,metainfo} || die
+	# Recent Debian archives already use the AppStream metainfo directory.
+	if [[ -d usr/share/appdata ]]; then
+		dodir /usr/share/metainfo
+		mv usr/share/appdata/* usr/share/metainfo/ || die
+		rmdir usr/share/appdata || die
+	fi
 
 	mv usr/share/doc/${MY_PN} usr/share/doc/${PF} || die
 	rmdir usr/share/doc/${MY_PN}-stable || die
