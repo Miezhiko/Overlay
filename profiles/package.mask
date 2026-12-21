@@ -70,3 +70,10 @@ media-plugins/gst-plugins-rs
 # The package move preserves the bundle's version. Force replacement with
 # Gentoo's split GTK4 sink instead of retaining the renamed 9999 bundle.
 =media-plugins/gst-plugin-gtk4-9999-r0154
+
+# Installed calamity and calamity-commands require optics <0.5; keep the
+# optics family together until those consumers support the 0.5 API.
+>=dev-haskell/optics-core-0.5
+>=dev-haskell/optics-extra-0.5
+>=dev-haskell/optics-th-0.5
+>=dev-haskell/optics-0.5
