@@ -11,7 +11,7 @@ MY_PN=${PN}-editor
 MY_P="${MY_PN}-${PV}"
 
 CRATES="
-	ab_glyph@0.2.32
+	ab_glyph@0.2.33
 	ab_glyph_rasterizer@0.1.10
 	adler2@2.0.1
 	ahash@0.8.12
@@ -25,7 +25,7 @@ CRATES="
 	anyhow@1.0.104
 	arboard@3.6.1
 	arrayref@0.3.9
-	arrayvec@0.7.6
+	arrayvec@0.7.9
 	as-raw-xcb-connection@1.0.1
 	ascii@1.1.0
 	ash@0.38.0+1.3.281
@@ -47,7 +47,6 @@ CRATES="
 	bit-vec@0.8.0
 	bitflags@1.3.2
 	bitflags@2.11.1
-	bitvec@1.0.1
 	block-buffer@0.10.4
 	block-buffer@0.12.0
 	block2@0.5.1
@@ -56,6 +55,7 @@ CRATES="
 	bumpalo@3.20.2
 	bytemuck@1.25.0
 	bytemuck_derive@1.10.2
+	byteorder-lite@0.1.0
 	bytes@1.11.1
 	cairo-rs@0.18.5
 	cairo-sys-rs@0.18.2
@@ -80,13 +80,12 @@ CRATES="
 	clipboard-win@5.4.3
 	cobs@0.3.0
 	codespan-reporting@0.12.0
+	color_quant@1.1.0
 	combine@4.6.7
 	compact_str@0.9.0
 	concurrent-queue@2.5.0
 	console@0.16.3
 	const-oid@0.10.2
-	const-random-macro@0.1.16
-	const-random@0.1.18
 	convert_case@0.10.0
 	core-foundation-sys@0.8.7
 	core-foundation@0.10.1
@@ -145,7 +144,6 @@ CRATES="
 	euclid@0.22.14
 	event-listener-strategy@0.5.4
 	event-listener@5.4.1
-	evictor@0.5.1
 	fancy-regex@0.11.0
 	fancy-regex@0.16.2
 	fastrand@2.4.1
@@ -162,11 +160,13 @@ CRATES="
 	fnv@1.0.7
 	foldhash@0.1.5
 	foldhash@0.2.0
+	font-types@0.11.3
+	fontconfig-parser@0.5.9
+	fontdb@0.23.0
 	foreign-types-macros@0.2.3
 	foreign-types-shared@0.3.1
 	foreign-types@0.5.0
 	form_urlencoded@1.2.3
-	funty@2.0.0
 	futures-channel@0.3.32
 	futures-core@0.3.32
 	futures-executor@0.3.32
@@ -183,6 +183,7 @@ CRATES="
 	getrandom@0.2.17
 	getrandom@0.3.4
 	getrandom@0.4.2
+	gif@0.14.2
 	gio-sys@0.18.1
 	gio@0.18.4
 	gl_generator@0.14.0
@@ -218,11 +219,14 @@ CRATES="
 	hybrid-array@0.4.11
 	hyper-util@0.1.21
 	hyper@1.13.0
+	hypher@0.1.8
 	iana-time-zone-haiku@0.1.2
 	iana-time-zone@0.1.65
 	id-arena@2.3.0
 	ident_case@1.0.1
 	ignore@0.4.25
+	image-webp@0.2.5
+	image@0.25.10
 	include_dir@0.7.4
 	include_dir_macros@0.7.4
 	indexmap@2.14.0
@@ -252,6 +256,7 @@ CRATES="
 	khronos_api@3.1.0
 	kqueue-sys@1.1.0
 	kqueue@1.1.1
+	kurbo@0.13.2
 	lab@0.11.0
 	lazy_static@1.5.0
 	leb128fmt@0.1.0
@@ -270,7 +275,6 @@ CRATES="
 	log@0.4.29
 	lru@0.16.4
 	lsp-types@0.97.0
-	lyon_geom@1.0.19
 	lzma-sys@0.1.20
 	mac_address@1.1.8
 	malloc_buf@0.0.6
@@ -286,6 +290,7 @@ CRATES="
 	miniz_oxide@0.8.9
 	mio@1.2.0
 	miow@0.6.1
+	moxcms@0.8.2
 	muda@0.17.2
 	naga@28.0.0
 	ndk-context@0.1.1
@@ -342,7 +347,7 @@ CRATES="
 	ordered-float@4.6.0
 	ordered-float@5.3.0
 	os_pipe@1.2.3
-	owned_ttf_parser@0.25.1
+	owned_ttf_parser@0.25.3
 	owo-colors@4.3.0
 	oxc-browserslist@3.0.2
 	oxc-miette-derive@2.7.1
@@ -373,6 +378,7 @@ CRATES="
 	parking_lot_core@0.9.12
 	paste@1.0.15
 	pathdiff@0.2.3
+	pdf-writer@0.16.0
 	percent-encoding@2.3.2
 	pest@2.8.6
 	pest_derive@2.8.6
@@ -397,6 +403,7 @@ CRATES="
 	png@0.17.16
 	png@0.18.1
 	polling@3.11.0
+	polycool@0.4.0
 	portable-atomic-util@0.2.7
 	portable-atomic@1.13.1
 	portable-pty@0.9.0
@@ -414,12 +421,13 @@ CRATES="
 	profiling@1.0.18
 	proptest@1.11.0
 	pulldown-cmark@0.13.6
+	pxfm@0.2.1
 	quick-error@1.2.3
+	quick-error@2.0.1
 	quick-xml@0.39.4
 	quote@1.0.45
 	r-efi@5.3.0
 	r-efi@6.0.0
-	radium@0.7.0
 	rand@0.8.6
 	rand@0.9.4
 	rand_chacha@0.9.0
@@ -427,14 +435,13 @@ CRATES="
 	rand_core@0.9.5
 	rand_xorshift@0.4.0
 	range-alloc@0.1.5
-	raqote@0.8.5
 	ratatui-core@0.1.0
 	ratatui-crossterm@0.1.0
 	ratatui-termwiz@0.1.0
-	ratatui-wgpu@0.5.0
 	ratatui-widgets@0.3.0
 	ratatui@0.30.0
 	raw-window-handle@0.6.2
+	read-fonts@0.39.2
 	recvmsg@1.0.0
 	redox_syscall@0.4.1
 	redox_syscall@0.5.18
@@ -449,6 +456,7 @@ CRATES="
 	renderdoc-sys@1.1.0
 	ring@0.17.14
 	ropey@1.6.1
+	roxmltree@0.21.3
 	rquickjs-core@0.11.0
 	rquickjs-macro@0.11.0
 	rquickjs-serde@0.5.0
@@ -508,9 +516,10 @@ CRATES="
 	simdutf8@0.1.5
 	similar@2.7.0
 	siphasher@1.0.3
+	skrifa@0.42.1
 	slab@0.4.12
 	slotmap@1.1.1
-	smallvec@1.15.1
+	smallvec@1.16.6
 	smawk@0.3.2
 	smithay-client-toolkit@0.19.2
 	smol_str@0.2.2
@@ -523,14 +532,13 @@ CRATES="
 	strsim@0.11.1
 	strum@0.27.2
 	strum_macros@0.27.2
+	subsetter@0.2.6
 	subtle@2.6.1
-	sw-composite@0.7.16
 	syn@1.0.109
 	syn@2.0.117
 	sync_wrapper@1.0.2
 	syntect@5.3.0
 	system-deps@6.2.2
-	tap@1.0.1
 	tar@0.4.46
 	target-lexicon@0.12.16
 	tempfile@3.27.0
@@ -546,10 +554,10 @@ CRATES="
 	thread_local@1.1.9
 	time-core@0.1.8
 	time@0.3.47
-	tiny-keccak@2.0.2
 	tiny-skia-path@0.11.4
 	tiny-skia@0.11.4
 	tiny_http@0.12.0
+	tinyvec@1.13.3
 	tokio-macros@2.7.0
 	tokio@1.54.1
 	toml@0.8.23
@@ -584,7 +592,6 @@ CRATES="
 	ts-rs-macros@12.0.1
 	ts-rs@12.0.1
 	ttf-parser@0.25.1
-	typed-arena@2.0.2
 	typed-path@0.12.3
 	typenum@1.20.0
 	ucd-trie@0.1.7
@@ -641,6 +648,7 @@ CRATES="
 	web-time@1.1.0
 	webpki-root-certs@1.0.7
 	webpki-roots@1.0.10
+	weezl@0.1.12
 	wezterm-bidi@0.2.3
 	wezterm-blob-leases@0.1.1
 	wezterm-color-types@0.3.0
@@ -721,7 +729,7 @@ CRATES="
 	wit-component@0.244.0
 	wit-parser@0.244.0
 	wl-clipboard-rs@0.9.3
-	wyz@0.5.1
+	write-fonts@0.48.1
 	x11-dl@2.21.0
 	x11@2.21.0
 	x11rb-protocol@0.13.2
@@ -740,6 +748,8 @@ CRATES="
 	zlib-rs@0.6.8
 	zmij@1.0.21
 	zopfli@0.8.3
+	zune-core@0.5.4
+	zune-jpeg@0.5.15
 "
 
 inherit cargo desktop xdg
